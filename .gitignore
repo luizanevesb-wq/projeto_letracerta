@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv_pi/
+
+# Não publicar (sensível / fora do escopo "dados e código")
+docs/README_DEFESA.md
+relatorio/
