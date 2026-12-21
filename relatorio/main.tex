@@ -87,6 +87,13 @@ A relevância do projeto está na possibilidade de substituir uma identificaçã
 reativa por uma predição precoce, permitindo que secretarias de educação,
 gestores e professores aloquem recursos e intervenções onde há maior risco.
 
+O problema é particularmente oportuno porque os indicadores necessários à
+predição --- nível socioeconômico, formação docente, infraestrutura e tamanho
+de turma --- já são coletados e publicados periodicamente pelo INEP. O desafio,
+portanto, não é a disponibilidade de dados, mas a ausência de um instrumento
+que os cruze de forma automática e contínua para antecipar o risco antes que a
+defasagem se consolide e se torne mais cara de reverter.
+
 \section{Principais Concorrentes}
 
 As soluções hoje utilizadas pelas redes de ensino para acompanhar a
@@ -131,7 +138,38 @@ nomenclatura das variáveis dos microdados oficiais do INEP: nível
 socioeconômico (INSE), formação docente, infraestrutura, tamanho de turma e
 localização. A chave de integração é o código da escola (CO\_ESCOLA). A
 substituição pelos microdados reais do SAEB e do Censo Escolar é direta, pois
-as colunas seguem a mesma nomenclatura.
+as colunas seguem a mesma nomenclatura. A Tabela~\ref{tab:variaveis}
+descreve as variáveis do conjunto de dados.
+
+\begin{table}[ht]
+\centering
+\caption{Variáveis do estudo piloto e sua descrição.}
+\begin{tabular}{|l|p{10cm}|}
+\hline
+\textbf{Variável} & \textbf{Descrição} \\
+\hline
+CO\_ESCOLA & Código identificador da escola (chave de integração) \\
+CO\_UF & Unidade federativa da escola \\
+TP\_DEPENDENCIA & Dependência administrativa (federal, estadual, municipal ou privada) \\
+TP\_LOCALIZACAO & Localização (urbana ou rural) \\
+INSE\_NIVEL & Nível socioeconômico da escola (indicador INSE) \\
+NU\_MATRICULAS\_2ANO & Número de matrículas no 2º ano do Ensino Fundamental \\
+NU\_TURMAS\_2ANO & Número de turmas no 2º ano \\
+MEDIA\_ALUNOS\_TURMA & Média de alunos por turma \\
+P\_POS\_GRADUACAO & Percentual de docentes com pós-graduação \\
+P\_DOCENTES\_EFETIVOS & Percentual de docentes efetivos \\
+TEM\_INTERNET & Presença de internet na escola (binário) \\
+TEM\_BIBLIOTECA & Presença de biblioteca (binário) \\
+P\_ALUNOS\_TEMPO\_INTEGRAL & Percentual de alunos em tempo integral \\
+PROFICIENCIA\_LP\_MEDIA & Proficiência média em Língua Portuguesa (SAEB; usada para definir o alvo) \\
+PROFICIENCIA\_LP\_DP & Desvio-padrão da proficiência em Língua Portuguesa \\
+N\_ALUNOS\_AVALIADOS & Número de alunos avaliados no SAEB \\
+P\_ABAIXO\_ADEQUADO & Percentual de alunos abaixo do nível adequado (define o alvo) \\
+RISCO\_ALFABETIZACAO & Rótulo-alvo: risco de alfabetização inadequada (binário) \\
+\hline
+\end{tabular}
+\label{tab:variaveis}
+\end{table}
 
 \textbf{Alvo.} Risco de alfabetização inadequada (binário), definido como o
 percentual de alunos abaixo do nível adequado em Língua Portuguesa igual ou
@@ -201,6 +239,14 @@ Gradient Boosting & 0,917 & 0,829 & 0,833 & 0,849 & 0,841 \\
 \label{tab:metricas}
 \end{table}
 
+O conjunto de dados apresenta cerca de 53\% de escolas na classe de risco,
+caracterizando um problema moderadamente desbalanceado. Por isso, além da
+\textit{accuracy} (0,840), reporta-se a acurácia balanceada, que pondera
+igualmente as duas classes: 0,838 para a Regressão Logística e 0,827 para o
+Gradient Boosting. A proximidade entre \textit{accuracy} e acurácia balanceada
+indica que o desempenho não decorre de um simples desequilíbrio de classes, mas
+de uma separação real entre os grupos, reforçando a robustez do resultado.
+
 A Figura~\ref{fig:roc} mostra a curva ROC dos dois modelos, com a Regressão
 Logística ligeiramente à frente. A Figura~\ref{fig:importancia} apresenta a
 importância das variáveis, confirmando o nível socioeconômico (INSE) e a
@@ -230,12 +276,43 @@ concentram o maior risco.
 \label{fig:inse}
 \end{figure}
 
+A Tabela~\ref{tab:importancia} quantifica a importância das variáveis no
+modelo Gradient Boosting, complementando a Figura~\ref{fig:importancia}.
+
+\begin{table}[ht]
+\centering
+\caption{Importância das principais variáveis (Gradient Boosting).}
+\begin{tabular}{l|c}
+\hline
+\textbf{Variável} & \textbf{Importância} \\
+\hline
+INSE\_NIVEL (nível socioeconômico) & 0,64 \\
+P\_POS\_GRADUACAO (formação docente) & 0,13 \\
+CO\_UF (efeito regional) & 0,10 \\
+MEDIA\_ALUNOS\_TURMA (tamanho de turma) & 0,06 \\
+\hline
+\end{tabular}
+\label{tab:importancia}
+\end{table}
+
 Ao final, espera-se entregar: (i) um modelo preditivo de risco validado; (ii)
 uma plataforma que sinalize escolas e crianças em risco; (iii) um
 \textit{dashboard} com recomendações pedagógicas; e (iv) o presente relatório
 técnico. A solução tem potencial de reduzir custos de remediação ao antecipar
 intervenções, tendo como público-alvo secretarias de educação, gestores e
 professores.
+
+\section{Impactos Esperados}
+
+Além dos resultados técnicos, o projeto projeta impactos em três dimensões. No
+plano \textbf{econômico}, a predição precoce reduz os custos de remediação,
+uma vez que intervir ainda no início da alfabetização é menos oneroso do que
+corrigir uma defasagem já consolidada. No plano \textbf{científico e
+tecnológico}, o trabalho aproxima a área de \textit{Educational Data Mining} de
+um problema educacional concreto, com um modelo explicável que pode ser
+auditado e aprimorado. No plano \textbf{social}, direcionar recursos às escolas
+de maior risco favorece a equidade educacional, beneficiando desproporcionalmente
+as populações em situação de vulnerabilidade socioeconômica.
 
 \section{Riscos e Plano de Mitigação}
 
@@ -261,11 +338,22 @@ Qualidade/cobertura dos dados de rotina & Alta & Médio & Coleta com validação
 \label{tab:riscos}
 \end{table}
 
+\section{Trabalhos Futuros}
+
+Como desdobramentos do estudo piloto, planeja-se: (i) substituir os dados
+sintéticos pelos microdados reais do SAEB e do Censo Escolar e revalidar o
+modelo; (ii) desenvolver o \textit{dashboard} de recomendações pedagógicas para
+secretarias de educação, gestores e professores; (iii) incorporar variáveis da
+rotina individual da criança (sono, tempo de tela, leitura em casa) para
+refinar a predição no nível do aluno; e (iv) realizar uma análise de equidade e
+de viés do modelo, assegurando que a solução não reproduza desigualdades
+estruturais.
+
 \section{Links}
 
 \begin{itemize}
     \item Link para os dados do projeto piloto (códigos e bases de dados): \url{https://github.com/luizanevesb-wq/projeto_letracerta}
-    \item Link para o vídeo da apresentação: \url{http://} (a inserir)
+    \item Link para o vídeo da apresentação: \url{https://drive.google.com/file/d/1qwVhTAxujHZLpY9sXwHm0Oyxt6vSO6uw/view?usp=sharing}
 \end{itemize}
 
 \section*{Referências}

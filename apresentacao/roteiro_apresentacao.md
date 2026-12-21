@@ -228,6 +228,6 @@ nessa fila. 92,9% das vezes ela aparece à frente → a fila está quase perfeit
 
 ## Pendências
 
-- [ ] **Link do GitHub** — inserir o link definitivo do repositório no slide 12
-      e na seção "Links" do `main.tex` (hoje: `github.com/luizanevesb-wq`).
-- [ ] **Link do vídeo** — inserir no slide 12 e no `main.tex`.
+- [ ] **Link do vídeo** — inserir no slide 12 e na seção "Links" do `main.tex`
+      (é o único `http://` que ainda está vazio).
+- [x] **Link do GitHub** — feito: `https://github.com/luizanevesb-wq/projeto_letracerta`
