@@ -3,6 +3,7 @@
 \usepackage{sbc-template}
 
 \usepackage{graphicx,url}
+\usepackage{float}
 
 \usepackage[brazil]{babel}
 \usepackage[utf8]{inputenc}
@@ -40,9 +41,8 @@ Universidade Tecnológica Federal do Paraná (UTFPR)
   escolar, porém a identificação de crianças em risco costuma ocorrer de forma
   tardia e reativa, quando a defasagem já está consolidada. Este trabalho
   apresenta o LetraCerta, uma plataforma que estima o risco de alfabetização
-  inadequada no nível da escola a partir de dados contextuais --- nível
-  socioeconômico (INSE), formação docente, infraestrutura e tamanho de turma
-  --- para antecipar intervenções pedagógicas. O estudo piloto utiliza dados
+  inadequada no nível da escola a partir de dados contextuais, nível
+  socioeconômico (INSE), formação docente, infraestrutura e tamanho de turma, para antecipar intervenções pedagógicas. O estudo piloto utiliza dados
   sintéticos que reproduzem a estrutura dos microdados oficiais do INEP (SAEB
   e Censo Escolar) e compara dois modelos preditivos: Regressão Logística e
   Gradient Boosting. Os resultados preliminares mostram que a Regressão
@@ -76,7 +76,7 @@ risco de alfabetização inadequada e direcionar ações pedagógicas antes que 
 problema se consolide.
 
 O objetivo geral é desenvolver um sistema que estime o risco de alfabetização
-inadequada por escola --- e, em etapa futura, por criança --- apoiando a tomada
+inadequada por escola, e, em etapa futura, por criança, apoiando a tomada
 de decisão educacional. São objetivos específicos: (i) integrar dados de
 contexto escolar (Censo Escolar e INSE) e de desempenho (SAEB); (ii) treinar e
 validar um modelo preditivo de risco por meio de um estudo piloto; (iii)
@@ -88,8 +88,8 @@ reativa por uma predição precoce, permitindo que secretarias de educação,
 gestores e professores aloquem recursos e intervenções onde há maior risco.
 
 O problema é particularmente oportuno porque os indicadores necessários à
-predição --- nível socioeconômico, formação docente, infraestrutura e tamanho
-de turma --- já são coletados e publicados periodicamente pelo INEP. O desafio,
+predição, nível socioeconômico, formação docente, infraestrutura e tamanho
+de turma, já são coletados e publicados periodicamente pelo INEP. O desafio,
 portanto, não é a disponibilidade de dados, mas a ausência de um instrumento
 que os cruze de forma automática e contínua para antecipar o risco antes que a
 defasagem se consolide e se torne mais cara de reverter.
@@ -97,8 +97,8 @@ defasagem se consolide e se torne mais cara de reverter.
 \section{Principais Concorrentes}
 
 As soluções hoje utilizadas pelas redes de ensino para acompanhar a
-alfabetização --- e que, portanto, ocupam o espaço que o LetraCerta pretende
-melhorar --- podem ser agrupadas em três categorias: (i) os indicadores oficiais
+alfabetização, e que, portanto, ocupam o espaço que o LetraCerta pretende
+melhorar, podem ser agrupadas em três categorias: (i) os indicadores oficiais
 descritivos do INEP (SAEB, Censo Escolar e INSE), que retratam a situação já
 consolidada, mas não a antecipam; (ii) as avaliações e programas nacionais de
 larga escala, como o Compromisso Nacional Criança Alfabetizada e o Alfabetiza
@@ -108,14 +108,14 @@ de gestão escolar, como o i-Educar (software público), voltadas à administra�
 de matrícula e rotina, sem componente preditivo de risco pedagógico.
 
 Nenhuma dessas soluções entrega uma predição antecipada e explicável do risco de
-alfabetização no nível da escola --- lacuna que o LetraCerta se propõe a
+alfabetização no nível da escola, lacuna que o LetraCerta se propõe a
 preencher.
 
 \section{Marco Teórico e Estado da Arte}
 
 O trabalho se apoia em dois pilares teóricos. O primeiro é a literatura sobre
 fatores associados ao desempenho escolar, que aponta o nível socioeconômico
-(INSE) como o preditor mais robusto e replicado --- o que o modelo confirma
+(INSE) como o preditor mais robusto e replicado, o que o modelo confirma
 empiricamente ao atribuir a ele a maior importância. O segundo é a área de
 Educational Data Mining (EDM) e Learning Analytics, que aplica técnicas
 preditivas a dados educacionais (Romero e Ventura, 2010; Baker e Yacef, 2009).
@@ -126,8 +126,8 @@ explicabilidade para uso pedagógico.
 
 O diferencial do LetraCerta é combinar a predição de risco no nível da escola
 com a perspectiva de incorporar a rotina individual da criança (sono, tempo de
-tela, leitura em casa), aproximando o modelo da realidade de cada aluno --- e
-não apenas da infraestrutura ---, além de priorizar a explicabilidade para uso
+tela, leitura em casa), aproximando o modelo da realidade de cada aluno, e
+não apenas da infraestrutura, , além de priorizar a explicabilidade para uso
 pedagógico.
 
 \section{Metodologia/Plano de Trabalho}
@@ -141,7 +141,7 @@ substituição pelos microdados reais do SAEB e do Censo Escolar é direta, pois
 as colunas seguem a mesma nomenclatura. A Tabela~\ref{tab:variaveis}
 descreve as variáveis do conjunto de dados.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \caption{Variáveis do estudo piloto e sua descrição.}
 \begin{tabular}{|l|p{10cm}|}
@@ -200,7 +200,7 @@ da UTFPR.
 \textbf{Etapas e cronograma.} A Tabela~\ref{tab:cronograma} resume as etapas
 planejadas do projeto.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \caption{Etapas do projeto e cronograma estimado.}
 \begin{tabular}{|c|l|c|}
@@ -225,7 +225,7 @@ alcançou AUC-ROC de 0,929 e F1 de 0,851, desempenho competitivo ao Gradient
 Boosting (AUC 0,917 e F1 0,841). A Tabela~\ref{tab:metricas} resume o
 desempenho dos dois modelos.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \caption{Desempenho dos modelos (validação cruzada estratificada de 5 pastas).}
 \begin{tabular}{l|c|c|c|c|c}
@@ -255,21 +255,21 @@ e tamanho de turma. A Figura~\ref{fig:inse} mostra a distribuição do INSE por
 classe de risco, evidenciando que escolas de menor nível socioeconômico
 concentram o maior risco.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.72\textwidth]{roc_curva.png}
 \caption{Curva ROC da previsão de risco de alfabetização.}
 \label{fig:roc}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.72\textwidth]{feature_importance.png}
 \caption{Importância das variáveis no modelo Gradient Boosting.}
 \label{fig:importancia}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.65\textwidth]{inse_por_risco.png}
 \caption{Distribuição do INSE por classe de risco.}
@@ -279,7 +279,7 @@ concentram o maior risco.
 A Tabela~\ref{tab:importancia} quantifica a importância das variáveis no
 modelo Gradient Boosting, complementando a Figura~\ref{fig:importancia}.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \caption{Importância das principais variáveis (Gradient Boosting).}
 \begin{tabular}{l|c}
@@ -319,7 +319,7 @@ as populações em situação de vulnerabilidade socioeconômica.
 A Tabela~\ref{tab:riscos} lista os principais riscos identificados e suas
 respectivas ações de mitigação.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \caption{Riscos identificados e plano de mitigação.}
 \begin{tabular}{|p{4.5cm}|c|c|p{5.5cm}|}
