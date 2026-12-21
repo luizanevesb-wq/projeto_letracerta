@@ -1,0 +1,285 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+
+\usepackage{graphicx,url}
+
+\usepackage[brazil]{babel}
+\usepackage[utf8]{inputenc}
+\sloppy
+
+\title{LetraCerta: Previsão de Risco de Alfabetização Infantil a partir de Dados Contextuais e de Rotina Escolar}
+
+\author{Luiza Gante\inst{1}}
+
+\address{Especialização em Ciência de Dados\\
+Universidade Tecnológica Federal do Paraná (UTFPR)
+  \email{luizanevesb@gmail.com}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  Literacy at the right age is one of the strongest predictors of academic
+  success, yet children at risk are often identified too late. This work
+  presents LetraCerta, a platform that estimates the risk of inadequate
+  literacy at the school level from contextual data (socioeconomic level,
+  teacher qualification, infrastructure, class size). The pilot study uses
+  synthetic data that reproduces the structure of INEP's official microdata
+  (SAEB and School Census) and compares Logistic Regression and Gradient
+  Boosting. Preliminary results show that the simpler, interpretable Logistic
+  Regression reaches AUC-ROC 0.929 and F1 0.851, on par with Gradient Boosting
+  (AUC 0.917). Feature importance confirms socioeconomic level and teacher
+  qualification as the dominant risk factors.
+\end{abstract}
+
+\begin{resumo}
+  A alfabetização na idade certa é um dos principais preditores do sucesso
+  escolar, porém a identificação de crianças em risco costuma ocorrer de forma
+  tardia e reativa, quando a defasagem já está consolidada. Este trabalho
+  apresenta o LetraCerta, uma plataforma que estima o risco de alfabetização
+  inadequada no nível da escola a partir de dados contextuais --- nível
+  socioeconômico (INSE), formação docente, infraestrutura e tamanho de turma
+  --- para antecipar intervenções pedagógicas. O estudo piloto utiliza dados
+  sintéticos que reproduzem a estrutura dos microdados oficiais do INEP (SAEB
+  e Censo Escolar) e compara dois modelos preditivos: Regressão Logística e
+  Gradient Boosting. Os resultados preliminares mostram que a Regressão
+  Logística, mais simples e interpretável, alcança AUC-ROC de 0,929 e F1 de
+  0,851, desempenho equivalente ao do Gradient Boosting (AUC 0,917). A análise
+  de importância confirmou o nível socioeconômico e a formação docente como
+  fatores dominantes do risco, em consonância com a literatura.
+\end{resumo}
+
+\section{Identificação do Proponente}
+
+\begin{itemize}
+    \item \textbf{Instituição:} Universidade Tecnológica Federal do Paraná (UTFPR)
+    \item \textbf{Curso:} Especialização em Ciência de Dados
+    \item \textbf{Responsável técnica:} Luiza Gante (luizanevesb@gmail.com)
+    \item \textbf{Supervisão acadêmica:} Prof. Dr. André Roberto Ortoncelli
+\end{itemize}
+
+\section{Introdução}
+
+A alfabetização na idade certa é um dos maiores preditores de sucesso escolar.
+No Brasil, porém, muitas crianças concluem o 2º ano do Ensino Fundamental ainda
+distantes do nível esperado de leitura e escrita, e essa dificuldade costuma ser
+percebida tarde demais, quando a defasagem já se instalou e se tornou mais
+difícil e cara de reverter.
+
+Este projeto nasce da constatação de que faltam instrumentos que cruzem, de
+forma automática e contínua, indicadores como nível socioeconômico,
+infraestrutura da escola, formação docente e tamanho das turmas para antecipar o
+risco de alfabetização inadequada e direcionar ações pedagógicas antes que o
+problema se consolide.
+
+O objetivo geral é desenvolver um sistema que estime o risco de alfabetização
+inadequada por escola --- e, em etapa futura, por criança --- apoiando a tomada
+de decisão educacional. São objetivos específicos: (i) integrar dados de
+contexto escolar (Censo Escolar e INSE) e de desempenho (SAEB); (ii) treinar e
+validar um modelo preditivo de risco por meio de um estudo piloto; (iii)
+garantir que as previsões sejam explicáveis para quem atua na escola; e (iv)
+entregar um produto com funcionalidades priorizadas por valor e esforço.
+
+A relevância do projeto está na possibilidade de substituir uma identificação
+reativa por uma predição precoce, permitindo que secretarias de educação,
+gestores e professores aloquem recursos e intervenções onde há maior risco.
+
+\section{Principais Concorrentes}
+
+As soluções hoje utilizadas pelas redes de ensino para acompanhar a
+alfabetização --- e que, portanto, ocupam o espaço que o LetraCerta pretende
+melhorar --- podem ser agrupadas em três categorias: (i) os indicadores oficiais
+descritivos do INEP (SAEB, Censo Escolar e INSE), que retratam a situação já
+consolidada, mas não a antecipam; (ii) as avaliações e programas nacionais de
+larga escala, como o Compromisso Nacional Criança Alfabetizada e o Alfabetiza
+Brasil (MEC/INEP), além de sistemas estaduais operados por centros de avaliação
+como o CAEd/UFJF, que mensuram o desempenho já realizado; e (iii) as plataformas
+de gestão escolar, como o i-Educar (software público), voltadas à administração
+de matrícula e rotina, sem componente preditivo de risco pedagógico.
+
+Nenhuma dessas soluções entrega uma predição antecipada e explicável do risco de
+alfabetização no nível da escola --- lacuna que o LetraCerta se propõe a
+preencher.
+
+\section{Marco Teórico e Estado da Arte}
+
+O trabalho se apoia em dois pilares teóricos. O primeiro é a literatura sobre
+fatores associados ao desempenho escolar, que aponta o nível socioeconômico
+(INSE) como o preditor mais robusto e replicado --- o que o modelo confirma
+empiricamente ao atribuir a ele a maior importância. O segundo é a área de
+Educational Data Mining (EDM) e Learning Analytics, que aplica técnicas
+preditivas a dados educacionais (Romero e Ventura, 2010; Baker e Yacef, 2009).
+Embora haja vasta produção acadêmica em predição de desempenho e evasão escolar,
+ela em geral permanece no âmbito acadêmico, sem um produto operacional voltado
+especificamente à gestão da alfabetização e sem exigência explícita de
+explicabilidade para uso pedagógico.
+
+O diferencial do LetraCerta é combinar a predição de risco no nível da escola
+com a perspectiva de incorporar a rotina individual da criança (sono, tempo de
+tela, leitura em casa), aproximando o modelo da realidade de cada aluno --- e
+não apenas da infraestrutura ---, além de priorizar a explicabilidade para uso
+pedagógico.
+
+\section{Metodologia/Plano de Trabalho}
+
+\textbf{Fonte de dados.} O estudo piloto utiliza um conjunto de dados
+sintéticos, gerado de forma reprodutível, que reproduz a estrutura e a
+nomenclatura das variáveis dos microdados oficiais do INEP: nível
+socioeconômico (INSE), formação docente, infraestrutura, tamanho de turma e
+localização. A chave de integração é o código da escola (CO\_ESCOLA). A
+substituição pelos microdados reais do SAEB e do Censo Escolar é direta, pois
+as colunas seguem a mesma nomenclatura.
+
+\textbf{Alvo.} Risco de alfabetização inadequada (binário), definido como o
+percentual de alunos abaixo do nível adequado em Língua Portuguesa igual ou
+superior a 30\%.
+
+\textbf{Pré-processamento.} Variáveis categóricas codificadas via \textit{one-hot}
+e variáveis numéricas padronizadas (\textit{z-score}).
+
+\textbf{Modelos.} Regressão Logística (baseline interpretável) comparada a
+Gradient Boosting, com validação cruzada estratificada de 5 pastas.
+
+\textbf{Métricas.} AUC-ROC, \textit{accuracy}, precisão balanceada,
+\textit{precision}, \textit{recall} e F1, adequadas a um problema de
+classificação binária moderadamente desbalanceado.
+
+\textbf{Controle de vazamento.} As variáveis que definem o alvo (proficiência e
+percentual abaixo do adequado) foram removidas das \textit{features}, evitando
+\textit{data leakage}.
+
+\textbf{Ferramentas.} Python (pandas, scikit-learn, NumPy), com pipeline
+reproduzível por scripts versionados.
+
+\textbf{Equipe.} A execução do projeto está sob responsabilidade de uma equipe
+técnica composta por Luiza Gante (autora e responsável técnica pela modelagem e
+análise dos dados), sob supervisão acadêmica da disciplina de Ciência de Dados
+da UTFPR.
+
+\textbf{Etapas e cronograma.} A Tabela~\ref{tab:cronograma} resume as etapas
+planejadas do projeto.
+
+\begin{table}[ht]
+\centering
+\caption{Etapas do projeto e cronograma estimado.}
+\begin{tabular}{|c|l|c|}
+\hline
+\textbf{Etapa} & \textbf{Descrição} & \textbf{Prazo} \\
+\hline
+1 & Coleta e preparação dos dados & Semanas 1--2 \\
+2 & Modelagem e validação do modelo preditivo & Semanas 3--5 \\
+3 & Análise de explicabilidade e importância de features & Semana 6 \\
+4 & Protótipo do dashboard de recomendações & Semanas 7--8 \\
+5 & Relatório técnico e defesa & Semana 9 \\
+\hline
+\end{tabular}
+\label{tab:cronograma}
+\end{table}
+
+\section{Resultados Esperados}
+
+O piloto indica que é possível antecipar o risco de alfabetização a partir de
+dados contextuais com um modelo simples e explicável: a Regressão Logística
+alcançou AUC-ROC de 0,929 e F1 de 0,851, desempenho competitivo ao Gradient
+Boosting (AUC 0,917 e F1 0,841). A Tabela~\ref{tab:metricas} resume o
+desempenho dos dois modelos.
+
+\begin{table}[ht]
+\centering
+\caption{Desempenho dos modelos (validação cruzada estratificada de 5 pastas).}
+\begin{tabular}{l|c|c|c|c|c}
+\hline
+\textbf{Modelo} & \textbf{AUC-ROC} & \textbf{Acc.} & \textbf{Precisão} & \textbf{Recall} & \textbf{F1} \\
+\hline
+Regressão Logística & 0,929 & 0,840 & 0,842 & 0,861 & 0,851 \\
+Gradient Boosting & 0,917 & 0,829 & 0,833 & 0,849 & 0,841 \\
+\hline
+\end{tabular}
+\label{tab:metricas}
+\end{table}
+
+A Figura~\ref{fig:roc} mostra a curva ROC dos dois modelos, com a Regressão
+Logística ligeiramente à frente. A Figura~\ref{fig:importancia} apresenta a
+importância das variáveis, confirmando o nível socioeconômico (INSE) e a
+formação docente como fatores dominantes do risco, seguidos por efeito regional
+e tamanho de turma. A Figura~\ref{fig:inse} mostra a distribuição do INSE por
+classe de risco, evidenciando que escolas de menor nível socioeconômico
+concentram o maior risco.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{roc_curva.png}
+\caption{Curva ROC da previsão de risco de alfabetização.}
+\label{fig:roc}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{feature_importance.png}
+\caption{Importância das variáveis no modelo Gradient Boosting.}
+\label{fig:importancia}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.65\textwidth]{inse_por_risco.png}
+\caption{Distribuição do INSE por classe de risco.}
+\label{fig:inse}
+\end{figure}
+
+Ao final, espera-se entregar: (i) um modelo preditivo de risco validado; (ii)
+uma plataforma que sinalize escolas e crianças em risco; (iii) um
+\textit{dashboard} com recomendações pedagógicas; e (iv) o presente relatório
+técnico. A solução tem potencial de reduzir custos de remediação ao antecipar
+intervenções, tendo como público-alvo secretarias de educação, gestores e
+professores.
+
+\section{Riscos e Plano de Mitigação}
+
+A Tabela~\ref{tab:riscos} lista os principais riscos identificados e suas
+respectivas ações de mitigação.
+
+\begin{table}[ht]
+\centering
+\caption{Riscos identificados e plano de mitigação.}
+\begin{tabular}{|p{4.5cm}|c|c|p{5.5cm}|}
+\hline
+\textbf{Risco} & \textbf{Prob.} & \textbf{Impacto} & \textbf{Mitigação} \\
+\hline
+Dados sintéticos podem divergir dos reais & Média & Médio & Substituir pelos microdados reais do INEP e revalidar \\
+\hline
+Viés socioeconômico (INSE dominante) reproduzir desigualdades & Média & Alto & Usar para direcionar recurso (não punir) e exigir explicabilidade \\
+\hline
+Tratamento de dados de menores (LGPD) & Média & Alto & Consentimento dos responsáveis, anonimização e controle de acesso \\
+\hline
+Qualidade/cobertura dos dados de rotina & Alta & Médio & Coleta com validação em interface e tratamento de ausentes \\
+\hline
+\end{tabular}
+\label{tab:riscos}
+\end{table}
+
+\section{Links}
+
+\begin{itemize}
+    \item Link para os dados do projeto piloto (códigos e bases de dados): \url{https://github.com/luizanevesb-wq/projeto_letracerta}
+    \item Link para o vídeo da apresentação: \url{http://} (a inserir)
+\end{itemize}
+
+\section*{Referências}
+
+\noindent INEP. \textbf{Microdados do Sistema de Avaliação da Educação Básica (Saeb)}. Brasília: Inep, 2023. Disponível em: \url{https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/saeb}. Acesso em: 16 dez. 2026.
+
+\noindent INEP. \textbf{Microdados do Censo Escolar da Educação Básica}. Brasília: Inep, 2025. Disponível em: \url{https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar}. Acesso em: 16 dez. 2026.
+
+\noindent INEP. \textbf{Nível Socioeconômico (Inse)}. Brasília: Inep. Disponível em: \url{https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais/nivel-socioeconomico}. Acesso em: 16 dez. 2026.
+
+\noindent ROMERO, C.; VENTURA, S. \textbf{Educational Data Mining: A Review of the State of the Art}. IEEE Transactions on Systems, Man, and Cybernetics, Part C (Applications and Reviews), v. 40, n. 6, p. 601--618, 2010.
+
+\noindent BAKER, R. S. J. d.; YACEF, K. \textbf{The State of Educational Data Mining in 2009: A Review and Future Visions}. Journal of Educational Data Mining, v. 1, n. 1, p. 3--17, 2009.
+
+\noindent BRASIL. Ministério da Educação. \textbf{Compromisso Nacional Criança Alfabetizada}. Brasília: MEC, 2023.
+
+\end{document}
